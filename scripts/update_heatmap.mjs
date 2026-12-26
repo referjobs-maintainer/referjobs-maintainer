@@ -131,7 +131,7 @@ async function main() {
   const gap = 3;
   const step = cellSize + gap;
   const leftPad = 42;
-  const topPad = 68;
+  const topPad = 58;
   const width = leftPad + totalCols * step + 22;
   const height = topPad + 7 * step + 48;
 
@@ -209,9 +209,8 @@ async function main() {
 
   const svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="20" y="30" fill="#001840" font-family="${DISPLAY_FONT}" font-size="15" font-weight="800">ReferJobs Daily Job Drops</text>
-  <text x="20" y="47" fill="#142541" fill-opacity="0.78" font-family="${BODY_FONT}" font-size="12">${esc(subtitle)}</text>
-  <text x="${width - 20}" y="30" text-anchor="end" fill="#0060F5" font-family="${BODY_FONT}" font-size="12" font-weight="700">Updated ${today}</text>
+  <text x="20" y="32" fill="#001840" font-family="${DISPLAY_FONT}" font-size="16" font-weight="700" letter-spacing="-0.3">${esc(subtitle)}</text>
+  <text x="${width - 20}" y="32" text-anchor="end" fill="#0060F5" font-family="${BODY_FONT}" font-size="12" font-weight="700">Updated ${today}</text>
   ${monthLabels.join('\n  ')}
   <text x="14" y="${topPad + 1 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Mon</text>
   <text x="14" y="${topPad + 3 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Wed</text>

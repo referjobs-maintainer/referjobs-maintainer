@@ -13,8 +13,8 @@
   <rect width="880" height="176" rx="16" fill="url(#bg)"/>
   <rect width="880" height="176" rx="16" fill="url(#grid)"/>
 
-  <!-- Actual ReferJobs logo (52x52, vertically centered at y=60, 40px left padding) -->
-  <g transform="translate(40, 34)">
+  <!-- Centered group: ReferJobs logo + Headline + aligned Subtagline -->
+  <g transform="translate(96, 62)">
     <g transform="scale(0.1015625)">
       <rect width="512" height="512" rx="120" fill="#0060F5"/>
       <path d="M96 398A70 70 0 0 1 236 398A20 20 0 0 0 276 398V298A70 70 0 0 1 416 298" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/>
@@ -24,13 +24,6 @@
     <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="11.5" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.5"/>
   </g>
 
-  <!-- Main headline using clean sans font -->
-  <text x="110" y="70" fill="#FFFFFF" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="-0.6">Every Job Drops Here First</text>
-
-  <!-- Right-aligned pill (40px right padding, vertically centered at y=60) -->
-  <rect x="664" y="41" width="176" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.10" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.25"/>
-  <text x="752" y="65" text-anchor="middle" fill="#FFFFFF" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.1">getreferjobs.com</text>
-
-  <!-- Subtagline aligned with left edge of logo (x=40) -->
-  <text x="40" y="128" fill="#DBEAFE" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
+  <text x="168" y="82" fill="#FFFFFF" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">Every Job Drops Here First</text>
+  <text x="168" y="109" fill="#DBEAFE" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
 </svg>
