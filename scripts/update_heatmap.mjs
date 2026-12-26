@@ -144,9 +144,11 @@ async function main() {
       let tip = `${v.key}: no snapshot`;
       if (v.entry) {
         const val = Number(v.entry.added24h ?? v.entry.totalJobs ?? 0);
+        const dObj = new Date(`${v.key}T00:00:00Z`);
+        const dateLabel = dObj.toLocaleString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
         tip = v.entry.added24h !== undefined
-          ? `${v.key}: ${val.toLocaleString('en-US')} jobs added (24h)`
-          : `${v.key}: ${val.toLocaleString('en-US')} live jobs`;
+          ? `${val.toLocaleString('en-US')} jobs added on ${dateLabel}.`
+          : `${val.toLocaleString('en-US')} live jobs on ${dateLabel}.`;
       }
       return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${fill}"><title>${esc(tip)}</title></rect>`;
     })

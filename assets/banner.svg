@@ -1,22 +1,28 @@
-<svg width="840" height="170" viewBox="0 0 840 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="840" height="164" viewBox="0 0 840 164" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="170" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="164" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#001840"/>
-      <stop offset="60%" stop-color="#003B99"/>
+      <stop offset="58%" stop-color="#003893"/>
       <stop offset="100%" stop-color="#0060F5"/>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="840" height="170" rx="16" fill="url(#bg)"/>
-  <rect width="840" height="170" rx="16" fill="url(#grid)"/>
-  <rect x="36" y="34" width="44" height="44" rx="12" fill="#0060F5" stroke="#93C5FD" stroke-width="1.5"/>
-  <rect x="49" y="48" width="22" height="16" rx="3.5" stroke="#FFFFFF" stroke-width="2.2"/>
-  <path d="M55 48V45.5C55 44.12 56.12 43 57.5 43H62.5C63.88 43 65 44.12 65 45.5V48" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M49 55.5H71" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.7"/>
-  <text x="96" y="54" fill="#93C5FD" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">GETREFERJOBS.COM · DIRECT FROM EMPLOYERS</text>
-  <text x="96" y="83" fill="#FFFFFF" font-family="'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="800">Every Job Drops Here First</text>
-  <text x="36" y="124" fill="#F5F7FB" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="500">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
-  <rect x="36" y="138" width="138" height="4" rx="2" fill="#93C5FD"/>
+  <rect width="840" height="164" rx="16" fill="url(#bg)"/>
+  <rect width="840" height="164" rx="16" fill="url(#grid)"/>
+
+  <!-- Centered ReferJobs mark (box: x=36..84, y=34..82, center=(60,58)) -->
+  <rect x="36" y="34" width="48" height="48" rx="12" fill="#0060F5" stroke="#93C5FD" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="49" y="51" width="22" height="16" rx="3.5" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M55.5 51V48.5C55.5 47.12 56.62 46 58 46H62C63.38 46 64.5 47.12 64.5 48.5V51" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M49 58.5H71" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75"/>
+
+  <!-- Domain pill -->
+  <rect x="654" y="34" width="150" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="729" y="53" text-anchor="middle" fill="#FFFFFF" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">getreferjobs.com</text>
+
+  <!-- Title & Subtitle -->
+  <text x="102" y="67" fill="#FFFFFF" font-family="'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="800" letter-spacing="-0.4">Every Job Drops Here First</text>
+  <text x="36" y="118" fill="#E2ECFF" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="500">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
 </svg>

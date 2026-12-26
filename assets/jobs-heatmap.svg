@@ -1,7 +1,7 @@
 <svg width="792" height="214" viewBox="0 0 792 214" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="792" height="214" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
   <text x="20" y="30" fill="#001840" font-family="'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="800">ReferJobs Daily Job Drops</text>
-  <text x="20" y="47" fill="#142541" fill-opacity="0.78" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">896 jobs added (24h) · 125,963 live across 11 ATS sources · 1d tracked</text>
+  <text x="20" y="47" fill="#142541" fill-opacity="0.78" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">896 jobs added (24h) · 125,960 live across 11 ATS sources · 1d tracked</text>
   <text x="772" y="30" text-anchor="end" fill="#0060F5" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Updated 2026-12-26</text>
   <text x="56" y="58" fill="#142541" fill-opacity="0.65" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">Jan</text>
   <text x="112" y="58" fill="#142541" fill-opacity="0.65" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">Feb</text>
@@ -381,7 +381,7 @@
   <rect x="756" y="110" width="11" height="11" rx="2.5" fill="#ebedf0"><title>2026-12-23: no snapshot</title></rect>
   <rect x="756" y="124" width="11" height="11" rx="2.5" fill="#ebedf0"><title>2026-12-24: no snapshot</title></rect>
   <rect x="756" y="138" width="11" height="11" rx="2.5" fill="#ebedf0"><title>2026-12-25: no snapshot</title></rect>
-  <rect x="756" y="152" width="11" height="11" rx="2.5" fill="#0060f5"><title>2026-12-26: 896 jobs added (24h)</title></rect>
+  <rect x="756" y="152" width="11" height="11" rx="2.5" fill="#0060f5"><title>896 jobs added on December 26.</title></rect>
   <text x="20" y="198" fill="#142541" fill-opacity="0.65" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">Daily jobs added on getreferjobs.com</text>
   <rect x="522.5999999999999" y="189" width="11" height="11" rx="2.5" fill="#ebedf0"/>
   <text x="537.5999999999999" y="198" fill="#142541" fill-opacity="0.7" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">0</text>
