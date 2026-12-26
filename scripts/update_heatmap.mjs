@@ -179,7 +179,7 @@ async function main() {
   }
 
   const trackedDays = Object.keys(history.days).length;
-  const subtitle = `${added24h.toLocaleString('en-US')} jobs added (24h) · ${totalJobs.toLocaleString('en-US')} live across ${activeSources} ATS sources · ${trackedDays}d tracked`;
+  const subtitle = `${added24h.toLocaleString('en-US')} jobs added (24h) · ${totalJobs.toLocaleString('en-US')} live jobs · ${trackedDays}d tracked`;
 
   const q1 = Math.max(1, Math.round(maxMetric * 0.25));
   const q2 = Math.max(q1 + 1, Math.round(maxMetric * 0.50));
