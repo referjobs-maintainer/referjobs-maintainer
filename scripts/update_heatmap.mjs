@@ -5,7 +5,9 @@ const API_URL = 'https://getreferjobs.com/api/sources';
 const HISTORY_PATH = path.resolve('data/daily-history.json');
 const SVG_PATH = path.resolve('assets/jobs-heatmap.svg');
 
-const BLUE_SCALE = ['#ebedf0', '#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'];
+const BLUE_SCALE = ['#ebedf0', '#dbeafe', '#93c5fd', '#3b82f6', '#0060f5'];
+const DISPLAY_FONT = "'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const BODY_FONT = "'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 function readJson(file, fallback) {
   try {
@@ -21,6 +23,14 @@ function isoDate(d = new Date()) {
 
 function esc(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function formatCompact(n) {
+  if (n >= 1000) {
+    const k = n / 1000;
+    return `${k >= 100 ? Math.round(k) : Number(k.toFixed(1))}k`;
+  }
+  return String(n);
 }
 
 function colorForValue(val, maxVal) {
@@ -88,9 +98,9 @@ async function main() {
   const gap = 3;
   const step = cellSize + gap;
   const leftPad = 42;
-  const topPad = 68;
+  const topPad = 56;
   const width = leftPad + totalCols * step + 22;
-  const height = topPad + 7 * step + 46;
+  const height = topPad + 7 * step + 48;
 
   const rects = values
     .filter((v) => !v.future)
@@ -99,47 +109,75 @@ async function main() {
       const y = topPad + v.row * step;
       const fill = colorForValue(v.metric, maxMetric);
       const tip = v.entry
-        ? `${v.key}: ${v.entry.totalJobs.toLocaleString('en-US')} active jobs`
-        : `${v.key}: no snapshot`;
+        ? `${v.key}: ${v.entry.totalJobs.toLocaleString('en-US')} live jobs`
+        : `${v.key}: no data`;
       return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${fill}"><title>${esc(tip)}</title></rect>`;
     })
     .join('\n  ');
 
   const monthLabels = [];
   let lastMonth = -1;
+  let lastLabelCol = -99;
   for (let col = 0; col < totalCols; col++) {
     const d = new Date(start);
     d.setUTCDate(start.getUTCDate() + col * 7);
     const m = d.getUTCMonth();
     if (m !== lastMonth) {
       lastMonth = m;
+      // Skip col 0 if a new month starts in col 1 or 2 so adjacent labels never overlap
+      if (col === 0) {
+        const dNext = new Date(start);
+        dNext.setUTCDate(start.getUTCDate() + 14);
+        if (dNext.getUTCMonth() !== m) continue;
+      }
+      if (col - lastLabelCol < 3) continue;
+      lastLabelCol = col;
       const label = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
       monthLabels.push(
-        `<text x="${leftPad + col * step}" y="${topPad - 10}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">${label}</text>`
+        `<text x="${leftPad + col * step}" y="${topPad - 10}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">${label}</text>`
       );
     }
   }
 
-  const trackedDays = Object.keys(history.days).length;
-  const deltaText = delta === 0 ? 'steady vs prev' : `${delta > 0 ? '+' : ''}${delta.toLocaleString('en-US')} vs prev`;
+  // Build legend buckets with exact job count thresholds
+  const q1 = Math.max(1, Math.round(maxMetric * 0.25));
+  const q2 = Math.max(q1 + 1, Math.round(maxMetric * 0.50));
+  const q3 = Math.max(q2 + 1, Math.round(maxMetric * 0.75));
+  const legendItems = [
+    { color: BLUE_SCALE[0], label: '0' },
+    { color: BLUE_SCALE[1], label: `1-${formatCompact(q1)}` },
+    { color: BLUE_SCALE[2], label: `${formatCompact(q1)}-${formatCompact(q2)}` },
+    { color: BLUE_SCALE[3], label: `${formatCompact(q2)}-${formatCompact(q3)}` },
+    { color: BLUE_SCALE[4], label: `${formatCompact(q3)}+` }
+  ];
+
+  let legendX = width - 20;
+  const legendElements = [];
+  for (let i = legendItems.length - 1; i >= 0; i--) {
+    const item = legendItems[i];
+    const textWidth = item.label.length * 5.6;
+    legendX -= textWidth;
+    legendElements.unshift(
+      `<text x="${legendX}" y="${height - 16}" fill="#142541" fill-opacity="0.7" font-family="${BODY_FONT}" font-size="10">${esc(item.label)}</text>`
+    );
+    legendX -= 15;
+    legendElements.unshift(
+      `<rect x="${legendX}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${item.color}"/>`
+    );
+    legendX -= 10;
+  }
 
   const svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="20" y="30" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">ReferJobs Daily Job Activity</text>
-  <text x="20" y="47" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">${esc(totalJobs.toLocaleString('en-US'))} live direct ATS jobs across ${activeSources} platforms (${esc(deltaText)}) · ${trackedDays}d tracked</text>
-  <text x="${width - 20}" y="30" text-anchor="end" fill="#2563EB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Updated ${today}</text>
+  <text x="20" y="30" fill="#001840" font-family="${DISPLAY_FONT}" font-size="16" font-weight="800">${esc(totalJobs.toLocaleString('en-US'))} live jobs</text>
+  <text x="${width - 20}" y="30" text-anchor="end" fill="#0060F5" font-family="${BODY_FONT}" font-size="12" font-weight="700">Updated ${today}</text>
   ${monthLabels.join('\n  ')}
-  <text x="14" y="${topPad + 1 * step + 9}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Mon</text>
-  <text x="14" y="${topPad + 3 * step + 9}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Wed</text>
-  <text x="14" y="${topPad + 5 * step + 9}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Fri</text>
+  <text x="14" y="${topPad + 1 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Mon</text>
+  <text x="14" y="${topPad + 3 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Wed</text>
+  <text x="14" y="${topPad + 5 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Fri</text>
   ${rects}
-  <text x="${width - 134}" y="${height - 16}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Less</text>
-  <rect x="${width - 106}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${BLUE_SCALE[0]}"/>
-  <rect x="${width - 91}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${BLUE_SCALE[1]}"/>
-  <rect x="${width - 76}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${BLUE_SCALE[2]}"/>
-  <rect x="${width - 61}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${BLUE_SCALE[3]}"/>
-  <rect x="${width - 46}" y="${height - 25}" width="11" height="11" rx="2.5" fill="${BLUE_SCALE[4]}"/>
-  <text x="${width - 30}" y="${height - 16}" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">More</text>
+  <text x="20" y="${height - 16}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Daily live jobs on getreferjobs.com</text>
+  ${legendElements.join('\n  ')}
 </svg>\n`;
 
   fs.mkdirSync(path.dirname(SVG_PATH), { recursive: true });
