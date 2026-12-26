@@ -1,28 +1,36 @@
-<svg width="840" height="164" viewBox="0 0 840 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="880" height="176" viewBox="0 0 880 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ReferJobs - Every Job Drops Here First">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="164" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="0" y1="0" x2="880" y2="176" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#001840"/>
       <stop offset="58%" stop-color="#003893"/>
       <stop offset="100%" stop-color="#0060F5"/>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="840" height="164" rx="16" fill="url(#bg)"/>
-  <rect width="840" height="164" rx="16" fill="url(#grid)"/>
 
-  <!-- Centered ReferJobs mark (box: x=36..84, y=34..82, center=(60,58)) -->
-  <rect x="36" y="34" width="48" height="48" rx="12" fill="#0060F5" stroke="#93C5FD" stroke-opacity="0.7" stroke-width="1.5"/>
-  <rect x="49" y="51" width="22" height="16" rx="3.5" stroke="#FFFFFF" stroke-width="2.2"/>
-  <path d="M55.5 51V48.5C55.5 47.12 56.62 46 58 46H62C63.38 46 64.5 47.12 64.5 48.5V51" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M49 58.5H71" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75"/>
+  <rect width="880" height="176" rx="16" fill="url(#bg)"/>
+  <rect width="880" height="176" rx="16" fill="url(#grid)"/>
 
-  <!-- Domain pill -->
-  <rect x="654" y="34" width="150" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-  <text x="729" y="53" text-anchor="middle" fill="#FFFFFF" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">getreferjobs.com</text>
+  <!-- Actual ReferJobs logo (52x52, vertically centered at y=60, 40px left padding) -->
+  <g transform="translate(40, 34)">
+    <g transform="scale(0.1015625)">
+      <rect width="512" height="512" rx="120" fill="#0060F5"/>
+      <path d="M96 398A70 70 0 0 1 236 398A20 20 0 0 0 276 398V298A70 70 0 0 1 416 298" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="166" cy="250" r="46" fill="#FFFFFF"/>
+      <circle cx="346" cy="150" r="46" fill="#FFFFFF"/>
+    </g>
+    <rect x="0.75" y="0.75" width="50.5" height="50.5" rx="11.5" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
 
-  <!-- Title & Subtitle -->
-  <text x="102" y="67" fill="#FFFFFF" font-family="'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="800" letter-spacing="-0.4">Every Job Drops Here First</text>
-  <text x="36" y="118" fill="#E2ECFF" font-family="'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="500">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
+  <!-- Main headline using clean sans font -->
+  <text x="110" y="70" fill="#FFFFFF" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="-0.6">Every Job Drops Here First</text>
+
+  <!-- Right-aligned pill (40px right padding, vertically centered at y=60) -->
+  <rect x="664" y="41" width="176" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.10" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.25"/>
+  <text x="752" y="65" text-anchor="middle" fill="#FFFFFF" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.1">getreferjobs.com</text>
+
+  <!-- Subtagline aligned with left edge of logo (x=40) -->
+  <text x="40" y="128" fill="#DBEAFE" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Verified roles pulled straight from company career pages. Zero reposters, zero dead links.</text>
 </svg>

@@ -11,14 +11,18 @@
 
 ### About ReferJobs
 
-**[ReferJobs](https://getreferjobs.com)** indexes verified roles straight from company career pages (Greenhouse, Lever, Ashby, Workable, and more), auto-expired the moment a role closes.
+**[ReferJobs](https://getreferjobs.com)** is a direct-from-employer job board that indexes verified openings straight from company career pages (Greenhouse, Lever, Ashby, Workable, and more) as soon as they go live.
+
+- **Direct ATS Sources Only:** No third-party reposters, staffing agency spam, or duplicate aggregator listings.
+- **Always Fresh:** Every listing is synced directly with the employer's ATS and automatically expired the moment a role closes.
+- **Focused Filters:** Dedicated feeds for **US & UK Visa Sponsorship**, **Remote**, and **Contract / Part-Time** roles, plus a free **AI Auto-Apply** workflow with Muse.
 
 ---
 
 ### Live Job Activity
 
 <p align="center">
-  <img src="./assets/jobs-heatmap.svg" alt="ReferJobs Live Job Activity Heatmap" width="100%" />
+  <img src="./assets/jobs-heatmap.svg" alt="ReferJobs Daily Job Drops Heatmap" width="100%" />
 </p>
 
 ---

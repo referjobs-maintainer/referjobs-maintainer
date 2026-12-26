@@ -7,8 +7,8 @@ const HISTORY_PATH = path.resolve('data/daily-history.json');
 const SVG_PATH = path.resolve('assets/jobs-heatmap.svg');
 
 const BLUE_SCALE = ['#ebedf0', '#dbeafe', '#93c5fd', '#3b82f6', '#0060f5'];
-const DISPLAY_FONT = "'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const BODY_FONT = "'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const DISPLAY_FONT = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+const BODY_FONT = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const HEADERS = { 'User-Agent': 'referjobs-maintainer-heatmap/1.0' };
 
 function readJson(file, fallback) {
@@ -178,8 +178,7 @@ async function main() {
     }
   }
 
-  const trackedDays = Object.keys(history.days).length;
-  const subtitle = `${added24h.toLocaleString('en-US')} jobs added (24h) · ${totalJobs.toLocaleString('en-US')} live jobs · ${trackedDays}d tracked`;
+  const subtitle = `${totalJobs.toLocaleString('en-US')} total live jobs · ${added24h.toLocaleString('en-US')} jobs added (24h)`;
 
   const q1 = Math.max(1, Math.round(maxMetric * 0.25));
   const q2 = Math.max(q1 + 1, Math.round(maxMetric * 0.50));
