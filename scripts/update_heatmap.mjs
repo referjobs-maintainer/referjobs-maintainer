@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const HOME_URL = 'https://getreferjobs.com/';
 const API_URL = 'https://getreferjobs.com/api/sources';
 const HISTORY_PATH = path.resolve('data/daily-history.json');
 const SVG_PATH = path.resolve('assets/jobs-heatmap.svg');
@@ -8,6 +9,7 @@ const SVG_PATH = path.resolve('assets/jobs-heatmap.svg');
 const BLUE_SCALE = ['#ebedf0', '#dbeafe', '#93c5fd', '#3b82f6', '#0060f5'];
 const DISPLAY_FONT = "'Bricolage Grotesque', 'Sora', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const BODY_FONT = "'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const HEADERS = { 'User-Agent': 'referjobs-maintainer-heatmap/1.0' };
 
 function readJson(file, fallback) {
   try {
@@ -33,6 +35,36 @@ function formatCompact(n) {
   return String(n);
 }
 
+function extractAdded24h(html) {
+  const spanMatch = html.match(/<span[^>]*\bdata-daily-added-count\b[^>]*>([\s\S]*?)<\/span>/i);
+  if (spanMatch) {
+    const cleaned = spanMatch[1].replace(/<[^>]*>/g, '').replace(/,/g, '').trim();
+    const num = Number(cleaned.replace(/[^0-9.]/g, ''));
+    if (Number.isFinite(num) && num >= 0 && cleaned !== '') {
+      return Math.round(num);
+    }
+  }
+
+  const attrMatch = html.match(/\bdata-freshness-counts=(["'])([\s\S]*?)\1/i);
+  if (attrMatch) {
+    try {
+      const rawJson = attrMatch[2]
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, '&');
+      const parsed = JSON.parse(rawJson);
+      const dayVal = Number(parsed?.day);
+      if (Number.isFinite(dayVal) && dayVal >= 0) {
+        return Math.round(dayVal);
+      }
+    } catch {
+      // Ignore parse error and throw below
+    }
+  }
+
+  throw new Error('Could not extract daily added count from https://getreferjobs.com/');
+}
+
 function colorForValue(val, maxVal) {
   if (!val || val <= 0) return BLUE_SCALE[0];
   if (maxVal <= 0) return BLUE_SCALE[2];
@@ -44,13 +76,18 @@ function colorForValue(val, maxVal) {
 }
 
 async function main() {
-  const res = await fetch(API_URL, {
-    headers: { 'User-Agent': 'referjobs-maintainer-heatmap/1.0' }
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${API_URL}`);
-  const payload = await res.json();
-  const sources = Array.isArray(payload.sources) ? payload.sources : [];
+  const [homeRes, apiRes] = await Promise.all([
+    fetch(HOME_URL, { headers: HEADERS }),
+    fetch(API_URL, { headers: HEADERS })
+  ]);
 
+  if (!homeRes.ok) throw new Error(`HTTP ${homeRes.status} from ${HOME_URL}`);
+  if (!apiRes.ok) throw new Error(`HTTP ${apiRes.status} from ${API_URL}`);
+
+  const [html, payload] = await Promise.all([homeRes.text(), apiRes.json()]);
+  const added24h = extractAdded24h(html);
+
+  const sources = Array.isArray(payload.sources) ? payload.sources : [];
   const totalJobs = sources.reduce((sum, s) => sum + (Number(s.jobs) || 0), 0);
   const activeSources = sources.filter((s) => (Number(s.jobs) || 0) > 0).length;
   const today = isoDate();
@@ -58,15 +95,10 @@ async function main() {
   const history = readJson(HISTORY_PATH, { days: {} });
   if (!history.days || typeof history.days !== 'object') history.days = {};
 
-  const dates = Object.keys(history.days).sort();
-  const prevDate = dates.filter((d) => d < today).pop();
-  const prevTotal = prevDate ? Number(history.days[prevDate]?.totalJobs || 0) : totalJobs;
-  const delta = prevDate ? totalJobs - prevTotal : 0;
-
   history.days[today] = {
+    added24h,
     totalJobs,
     activeSources,
-    delta,
     updatedAt: new Date().toISOString()
   };
 
@@ -87,7 +119,8 @@ async function main() {
       cellDate.setUTCDate(start.getUTCDate() + col * 7 + row);
       const key = isoDate(cellDate);
       const entry = history.days[key];
-      const metric = entry ? Math.max(entry.totalJobs, 1) : 0;
+      const rawVal = entry ? (entry.added24h ?? entry.totalJobs ?? 0) : 0;
+      const metric = entry ? Math.max(Number(rawVal) || 0, 1) : 0;
       values.push({ col, row, key, entry, metric, future: cellDate > end });
     }
   }
@@ -98,7 +131,7 @@ async function main() {
   const gap = 3;
   const step = cellSize + gap;
   const leftPad = 42;
-  const topPad = 56;
+  const topPad = 68;
   const width = leftPad + totalCols * step + 22;
   const height = topPad + 7 * step + 48;
 
@@ -108,9 +141,13 @@ async function main() {
       const x = leftPad + v.col * step;
       const y = topPad + v.row * step;
       const fill = colorForValue(v.metric, maxMetric);
-      const tip = v.entry
-        ? `${v.key}: ${v.entry.totalJobs.toLocaleString('en-US')} live jobs`
-        : `${v.key}: no data`;
+      let tip = `${v.key}: no snapshot`;
+      if (v.entry) {
+        const val = Number(v.entry.added24h ?? v.entry.totalJobs ?? 0);
+        tip = v.entry.added24h !== undefined
+          ? `${v.key}: ${val.toLocaleString('en-US')} jobs added (24h)`
+          : `${v.key}: ${val.toLocaleString('en-US')} live jobs`;
+      }
       return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${fill}"><title>${esc(tip)}</title></rect>`;
     })
     .join('\n  ');
@@ -139,7 +176,9 @@ async function main() {
     }
   }
 
-  // Build legend buckets with exact job count thresholds
+  const trackedDays = Object.keys(history.days).length;
+  const subtitle = `${added24h.toLocaleString('en-US')} jobs added (24h) · ${totalJobs.toLocaleString('en-US')} live across ${activeSources} ATS sources · ${trackedDays}d tracked`;
+
   const q1 = Math.max(1, Math.round(maxMetric * 0.25));
   const q2 = Math.max(q1 + 1, Math.round(maxMetric * 0.50));
   const q3 = Math.max(q2 + 1, Math.round(maxMetric * 0.75));
@@ -169,20 +208,21 @@ async function main() {
 
   const svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="20" y="30" fill="#001840" font-family="${DISPLAY_FONT}" font-size="16" font-weight="800">${esc(totalJobs.toLocaleString('en-US'))} live jobs</text>
+  <text x="20" y="30" fill="#001840" font-family="${DISPLAY_FONT}" font-size="15" font-weight="800">ReferJobs Daily Job Drops</text>
+  <text x="20" y="47" fill="#142541" fill-opacity="0.78" font-family="${BODY_FONT}" font-size="12">${esc(subtitle)}</text>
   <text x="${width - 20}" y="30" text-anchor="end" fill="#0060F5" font-family="${BODY_FONT}" font-size="12" font-weight="700">Updated ${today}</text>
   ${monthLabels.join('\n  ')}
   <text x="14" y="${topPad + 1 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Mon</text>
   <text x="14" y="${topPad + 3 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Wed</text>
   <text x="14" y="${topPad + 5 * step + 9}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Fri</text>
   ${rects}
-  <text x="20" y="${height - 16}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Daily live jobs on getreferjobs.com</text>
+  <text x="20" y="${height - 16}" fill="#142541" fill-opacity="0.65" font-family="${BODY_FONT}" font-size="10">Daily jobs added on getreferjobs.com</text>
   ${legendElements.join('\n  ')}
 </svg>\n`;
 
   fs.mkdirSync(path.dirname(SVG_PATH), { recursive: true });
   fs.writeFileSync(SVG_PATH, svg, 'utf8');
-  console.log(`Updated ${SVG_PATH}: ${totalJobs} jobs across ${activeSources} sources.`);
+  console.log(`Updated ${SVG_PATH}: ${added24h} added (24h), ${totalJobs} live across ${activeSources} sources.`);
 }
 
 main().catch((err) => {

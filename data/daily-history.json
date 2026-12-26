@@ -1,10 +1,10 @@
 {
   "days": {
     "2026-12-26": {
-      "totalJobs": 125965,
+      "added24h": 896,
+      "totalJobs": 125963,
       "activeSources": 11,
-      "delta": 0,
-      "updatedAt": "2026-12-26T14:42:15.065Z"
+      "updatedAt": "2026-12-26T14:45:31.196Z"
     }
   }
 }
