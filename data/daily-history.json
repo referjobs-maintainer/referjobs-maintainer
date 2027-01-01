@@ -35,6 +35,12 @@
       "totalJobs": 124209,
       "activeSources": 11,
       "updatedAt": "2026-12-31T13:49:55.765Z"
+    },
+    "2027-01-01": {
+      "added24h": 5364,
+      "totalJobs": 121382,
+      "activeSources": 11,
+      "updatedAt": "2027-01-01T14:25:51.650Z"
     }
   }
 }
